@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import SectionHeader from './ui/SectionHeader'
 import Badge from './ui/Badge'
 import { useInView } from '../hooks/useInView'
+import { companiesCheckedAt } from '../data/scrumData'
 
 const FILTER_LABELS = {
   all: 'すべて',
@@ -45,8 +46,8 @@ export default function CompaniesSection({ companies }) {
         isInView ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
       }`}
     >
-      <SectionHeader label="companies" title="企業事例（出典確認待ち）" />
-      <p className="mb-6 text-sm text-ink-700">各社の採用状況・数値は一次資料と未照合です。現在の全社方針や導入効果の根拠として使わず、個別の出典確認が必要です。</p>
+      <SectionHeader label="companies" title="企業事例（出典つき）" />
+      <p className="mb-6 text-sm leading-relaxed text-ink-700">各事例は、出典で確認できる範囲だけを書いています（確認日: {companiesCheckedAt}）。現在の全社方針や導入効果の根拠ではなく、出典の時点・範囲の記録として読んでください。</p>
       <div className="mb-4 flex flex-wrap gap-2">
         {filters.map((f) => (
           <button
@@ -54,7 +55,7 @@ export default function CompaniesSection({ companies }) {
             type="button"
             onClick={() => handleFilterChange(f.key)}
             aria-pressed={active === f.key}
-            className={`rounded-full px-4 py-1.5 text-sm font-medium transition-all duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 ${
+            className={`min-h-[44px] rounded-full px-4 py-1.5 text-sm font-medium transition-all duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 ${
               active === f.key
                 ? 'border border-transparent bg-brand-500 text-white shadow-md shadow-brand-200 hover:bg-brand-600'
                 : 'border-2 border-surface-300 text-ink-700 hover:border-brand-400 hover:text-brand-600'
@@ -79,6 +80,17 @@ export default function CompaniesSection({ companies }) {
             <h3 className="mb-1 text-base font-semibold text-ink-900">{company.name}</h3>
             <p className="mb-2 font-mono text-xs text-ink-500">{company.country}</p>
             <p className="text-sm leading-relaxed text-ink-700">{company.description}</p>
+            <p className="mt-3 text-xs text-ink-500">
+              出典:{' '}
+              <a
+                href={company.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center font-medium text-brand-600 underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+              >
+                {company.sourceLabel} ↗
+              </a>
+            </p>
           </article>
         ))}
       </div>

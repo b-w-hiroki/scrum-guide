@@ -60,7 +60,7 @@ export default function PracticalSection({ practicalTips }) {
             id={`tab-${tip.category}`}
             onClick={() => handleTabChange(tip.category)}
             onKeyDown={(event) => handleTabKeyDown(event, index)}
-            className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 ${
+            className={`min-h-[44px] rounded-lg px-4 py-2 text-sm font-medium transition-colors duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 ${
               active === tip.category
                 ? 'bg-brand-500 text-white shadow-sm shadow-brand-200'
                 : 'bg-surface-100 text-ink-500 hover:bg-surface-200'
