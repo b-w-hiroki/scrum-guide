@@ -84,11 +84,11 @@ export const companiesCheckedAt = '2026-12-25'
 
 export const companies = [
   { name: 'Spotify', country: '🇸🇪 スウェーデン', description: '2012年の原典で、Squad／Tribe／Chapter／Guildという組織モデルを公開した。各Squadがスクラムやカンバンを選ぶ形で、現在の同社の形とは限らない。', category: 'tech', sourceLabel: 'Scaling Agile @ Spotify（2012年原典）', sourceUrl: 'https://blog.beule.fr/contenus/2013/02/SpotifyScaling.pdf' },
-  { name: 'Amazon', country: '🇺🇸 アメリカ', description: '小さな自律チームの事例。AWS公式は「2枚のピザで養える、10人未満のチーム」と説明している。スクラムそのものの事例ではない。', category: 'tech', sourceLabel: 'AWS Executive Insights「Amazon’s Two Pizza Teams」', sourceUrl: 'https://aws.amazon.com/executive-insights/content/amazon-two-pizza-team/' },
+  { name: 'Amazon', country: '🇺🇸 アメリカ', description: '小さな自律チームの事例。AWS公式は、2枚のピザを目安に理想として10人未満のチームと説明している。スクラムそのものの事例ではない。', category: 'tech', sourceLabel: 'AWS Executive Insights「Amazon’s Two Pizza Teams」', sourceUrl: 'https://aws.amazon.com/executive-insights/content/amazon-two-pizza-team/' },
   { name: 'サイボウズ', country: '🇯🇵 日本', description: '公式採用ページでは、kintone開発の一例として「スクラム開発をベースに1週間を1スプリント」と紹介されている。別プロセスのチームもある。', category: 'jp', sourceLabel: 'サイボウズ公式採用ページ', sourceUrl: 'https://cybozu.co.jp/recruit/job/engineering.html' },
   { name: 'メルカリ', country: '🇯🇵 日本', description: '公式エンジニアリングブログで、Agile（Scrum）導入プログラムと、Agile Coach／Scrum Masterによるコーチングが紹介されている。', category: 'jp', sourceLabel: 'メルカリ公式エンジニアリングブログ', sourceUrl: 'https://engineering.mercari.com/blog/entry/20211217-bb39ce99f1/' },
   { name: 'ING Bank', country: '🇳🇱 オランダ', description: 'アジャイル組織変革の事例。McKinseyの当事者インタビューでは、2015年6月導入、約350の9人Squad・13 Tribe、本部約3,500人が語られている。', category: 'non-tech', sourceLabel: 'McKinsey「ING’s agile transformation」', sourceUrl: 'https://www.mckinsey.com/industries/financial-services/our-insights/ings-agile-transformation' },
-  { name: 'Bosch', country: '🇩🇪 ドイツ', description: 'Bosch関係者が共著した事例研究論文で、自動車プロジェクト5件におけるスクラム中心のアジャイル実践が報告されている。', category: 'non-tech', sourceLabel: 'XP 2017 事例研究論文', sourceUrl: 'https://link.springer.com/chapter/10.1007/978-3-319-57633-6_16' },
+  { name: 'Bosch', country: '🇩🇪 ドイツ', description: 'Bosch関係者が共著した事例研究論文で、自動車プロジェクト5件の調査で、4件がスクラムを採用し、5件すべてでスプリントなどの実践が報告されている。', category: 'non-tech', sourceLabel: 'XP 2017 事例研究論文', sourceUrl: 'https://link.springer.com/chapter/10.1007/978-3-319-57633-6_16' },
 ]
 
 export const checklists = [

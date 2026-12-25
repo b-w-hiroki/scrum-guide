@@ -27,12 +27,12 @@ export default function ProcessSection({ sprintProcess }) {
       <figure className="mb-10 rounded-2xl border border-surface-200 bg-white p-3">
         <img
           src={scrumProcessSvg}
-          alt="スプリントの流れ図。プロダクトバックログからスプリントプランニング、スプリント実施（毎日のデイリースクラム）、スプリントレビュー、レトロスペクティブへ進み、インクリメントを出す循環"
+          alt="スプリントの流れ図。プロダクトバックログからスプリントプランニング、スプリント実施（毎日のデイリースクラム）、スプリントレビュー、レトロスペクティブへ進む循環。インクリメントはスプリント実施中に作る"
           className="h-auto w-full"
           loading="lazy"
         />
         <figcaption className="px-1 pb-1 pt-2 text-xs leading-relaxed text-ink-500">
-          バックログからインクリメントまでの循環を1枚で。スマホでは図を拡大して読めます。
+          インクリメントは完成の定義を満たせば、レビューを待たずに提供できます。図の詳細は下の各ステップでも読めます。
         </figcaption>
       </figure>
       <div className="space-y-6">

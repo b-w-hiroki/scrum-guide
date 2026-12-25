@@ -63,3 +63,15 @@ test('birdman studio links exist in hero and footer', async () => {
   assert.ok(hero.includes('https://birdman-studio.com/#consult'))
   assert.ok(footer.includes('https://birdman-studio.com/'))
 })
+
+test('process diagram agrees with the Scrum Guide: sprint is one month or less; increment during execution', async () => {
+  const src = await readFile(new URL('../src/assets/scrum-process.svg', import.meta.url), 'utf8')
+  const docs = await readFile(new URL('../docs/scrum-process.svg', import.meta.url), 'utf8')
+  const component = await readFile(new URL('../src/components/ProcessSection.jsx', import.meta.url), 'utf8')
+  assert.equal(src, docs)
+  assert.match(src, /1か月以内/)
+  assert.match(src, /毎営業日/)
+  assert.match(src, /M640 220v26/)
+  assert.doesNotMatch(src, /M890 220v26|1〜4週間/)
+  assert.match(component, /レビューを待たずに提供できます/)
+})
