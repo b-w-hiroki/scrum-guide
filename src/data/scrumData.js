@@ -80,13 +80,49 @@ export const examples = [
   { nextAction: '次に確かめたい利用者の課題を一つ選び、ゴールと完成条件をチームで言葉にする。', title: 'スタートアップの初期プロダクト開発', context: '5人スタートアップ（エンジニア3・デザイナー1・PO兼CEO1）', before: 'タスクが属人化し、何が終わっているか誰も把握できない状態。', after: '1週間スプリントでMVP機能を週次でリリース。投資家へのデモ資料がスプリントレビューそのものになった。', points: ['SMはエンジニアリーダーが兼任（小規模チームのため）', 'プランニングポーカーで見積もりの認識合わせ', 'レトロでスタックしている技術的負債を定期的に棚卸し'] },
 ]
 
+export const companiesCheckedAt = '2026-12-25'
+
 export const companies = [
-  { name: 'Spotify', country: '🇸🇪 スウェーデン', description: 'スクラムを独自進化させた「Spotifyモデル」（Squad/Tribe/Chapter/Guild）を開発・公開。自律的チーム編成の先駆け。', category: 'tech' },
-  { name: 'Amazon', country: '🇺🇸 アメリカ', description: '「2枚のピザルール」（チームは2枚のピザで養える人数＝6〜8人）でアジャイルチームを組織。AWSの継続的デリバリーを支える。', category: 'tech' },
-  { name: 'Microsoft', country: '🇺🇸 アメリカ', description: 'Azure DevOpsチームが大規模スクラムを導入。数千人規模のエンジニアリング組織でSAFe（スケールドアジャイル）と組み合わせて実践。', category: 'tech' },
-  { name: '楽天グループ', country: '🇯🇵 日本', description: '複数の事業部でスクラムを採用。アジャイルコーチを組織内に配置し、スクラムの文化的定着を推進している。', category: 'jp' },
-  { name: 'サイボウズ', country: '🇯🇵 日本', description: '自社製品（kintone・Garoon）の開発にスクラムを全面採用。社内にスクラムマスター制度を設け、継続的改善を組織文化にしている。', category: 'jp' },
-  { name: 'メルカリ', country: '🇯🇵 日本', description: '急成長フェーズでスクラムを活用してリリースサイクルを短縮。スクラムマスターを専任職として採用・育成している。', category: 'jp' },
-  { name: 'ING Bank', country: '🇳🇱 オランダ', description: '銀行業界でSpotifyモデルを参考にした大規模アジャイル変革を実施。3,500人の組織再編でスクラムを基盤に採用。', category: 'non-tech' },
-  { name: 'Bosch', country: '🇩🇪 ドイツ', description: '製造業・ハードウェア開発にスクラムを導入。組み込みソフトウェアチームでスプリントとハードウェア試作サイクルを同期。', category: 'non-tech' },
+  { name: 'Spotify', country: '🇸🇪 スウェーデン', description: '2012年の原典で、Squad／Tribe／Chapter／Guildという組織モデルを公開した。各Squadがスクラムやカンバンを選ぶ形で、現在の同社の形とは限らない。', category: 'tech', sourceLabel: 'Scaling Agile @ Spotify（2012年原典）', sourceUrl: 'https://blog.beule.fr/contenus/2013/02/SpotifyScaling.pdf' },
+  { name: 'Amazon', country: '🇺🇸 アメリカ', description: '小さな自律チームの事例。AWS公式は「2枚のピザで養える、10人未満のチーム」と説明している。スクラムそのものの事例ではない。', category: 'tech', sourceLabel: 'AWS Executive Insights「Amazon’s Two Pizza Teams」', sourceUrl: 'https://aws.amazon.com/executive-insights/content/amazon-two-pizza-team/' },
+  { name: 'サイボウズ', country: '🇯🇵 日本', description: '公式採用ページでは、kintone開発の一例として「スクラム開発をベースに1週間を1スプリント」と紹介されている。別プロセスのチームもある。', category: 'jp', sourceLabel: 'サイボウズ公式採用ページ', sourceUrl: 'https://cybozu.co.jp/recruit/job/engineering.html' },
+  { name: 'メルカリ', country: '🇯🇵 日本', description: '公式エンジニアリングブログで、Agile（Scrum）導入プログラムと、Agile Coach／Scrum Masterによるコーチングが紹介されている。', category: 'jp', sourceLabel: 'メルカリ公式エンジニアリングブログ', sourceUrl: 'https://engineering.mercari.com/blog/entry/20211217-bb39ce99f1/' },
+  { name: 'ING Bank', country: '🇳🇱 オランダ', description: 'アジャイル組織変革の事例。McKinseyの当事者インタビューでは、2015年6月導入、約350の9人Squad・13 Tribe、本部約3,500人が語られている。', category: 'non-tech', sourceLabel: 'McKinsey「ING’s agile transformation」', sourceUrl: 'https://www.mckinsey.com/industries/financial-services/our-insights/ings-agile-transformation' },
+  { name: 'Bosch', country: '🇩🇪 ドイツ', description: 'Bosch関係者が共著した事例研究論文で、自動車プロジェクト5件におけるスクラム中心のアジャイル実践が報告されている。', category: 'non-tech', sourceLabel: 'XP 2017 事例研究論文', sourceUrl: 'https://link.springer.com/chapter/10.1007/978-3-319-57633-6_16' },
+]
+
+export const checklists = [
+  {
+    id: 'before',
+    title: '導入前に決めること',
+    rows: [
+      ['プロダクトゴール', '何のために作るのかを、チーム全員が同じ言葉で言えるか'],
+      ['完成の定義（DoD）', 'レビュー・テスト・デプロイなど、「完了」の条件を具体的に合意したか'],
+      ['スプリントの長さ', '1か月以内で一定の期間を選び、学習とリスクに合う長さにしたか'],
+      ['イベントの時間帯', '計画・デイリー・レビュー・レトロの時間と参加者を先に確保したか'],
+      ['バックログの置き場所', '誰が見ても最新の優先順位が分かる場所を1つに決めたか'],
+    ],
+  },
+  {
+    id: 'events',
+    title: '各イベントの進め方チェック',
+    rows: [
+      ['スプリント計画', 'スプリントゴールを1文で言えるか。選んだ項目と実現計画があるか'],
+      ['デイリースクラム', '開発者がゴールへの進み具合を確認し、次の作業を調整しているか（報告会になっていないか）'],
+      ['スプリントレビュー', '成果と環境の変化を関係者と確認し、バックログの次の対応を考えたか'],
+      ['レトロスペクティブ', '改善点を1つに絞り、次スプリントで試す形にしたか'],
+      ['インクリメント', '完成の定義を満たし、利用できる成果になっているか'],
+    ],
+  },
+  {
+    id: 'signals',
+    title: 'うまくいっていない兆候 → 対処',
+    rows: [
+      ['デイリーが報告会になっている', '「チームのための15分」に戻し、障害の共有と作業調整を中心にする'],
+      ['スプリントゴールが毎回崩れる', '範囲は学びに応じて調整し、ゴールと品質は守る。変更の理由を記録する'],
+      ['ベロシティが目標化している', '計画の参考値に戻し、届いた価値で振り返る'],
+      ['POに判断が集まって止まる', '意思決定できる体制と相談できる時間帯を確保する'],
+      ['レトロの改善が積み上がらない', '改善を1つに絞り、次スプリントの計画に入れて確認する'],
+    ],
+  },
 ]

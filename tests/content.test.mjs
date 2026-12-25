@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
-import { scrumReference, terms, roles, sprintProcess, cautions, examples } from '../src/data/scrumData.js'
+import { scrumReference, terms, roles, sprintProcess, cautions, examples, companies, companiesCheckedAt, checklists } from '../src/data/scrumData.js'
 
 test('reference edition and links point to verified official sources', () => {
   assert.equal(scrumReference.edition, '2020年11月版')
@@ -38,6 +38,28 @@ test('reference is visible and company filters expose pressed state', async () =
   const cases = await readFile(new URL('../src/components/ExamplesSection.jsx', import.meta.url), 'utf8')
   assert.ok(app.includes('<ReferenceNote />'))
   assert.ok(company.includes('aria-pressed={active === f.key}'))
-  assert.ok(company.includes('一次資料と未照合'))
+  assert.ok(company.includes('出典で確認できる範囲'))
+  assert.ok(!company.includes('出典確認待ち'))
   assert.ok(cases.includes('実在組織の検証済み実績としては扱わない'))
+})
+
+test('company cases carry sources and exclude unverified entries', () => {
+  assert.equal(companiesCheckedAt, '2026-12-25')
+  assert.equal(companies.length, 6)
+  assert.ok(companies.every(x => x.sourceUrl.startsWith('https://') && x.sourceLabel.length > 3))
+  const names = companies.map(x => x.name)
+  assert.ok(!names.includes('楽天グループ'))
+  assert.ok(!names.includes('Microsoft'))
+  assert.ok(!JSON.stringify(companies).includes('全面採用'))
+  assert.ok(!JSON.stringify(companies).includes('6〜8人'))
+})
+test('checklists cover before, events, and warning signs', () => {
+  assert.deepEqual(checklists.map(x => x.id), ['before', 'events', 'signals'])
+  assert.ok(checklists.every(x => x.rows.length >= 5))
+})
+test('birdman studio links exist in hero and footer', async () => {
+  const hero = await readFile(new URL('../src/components/Hero.jsx', import.meta.url), 'utf8')
+  const footer = await readFile(new URL('../src/components/Footer.jsx', import.meta.url), 'utf8')
+  assert.ok(hero.includes('https://birdman-studio.com/#consult'))
+  assert.ok(footer.includes('https://birdman-studio.com/'))
 })

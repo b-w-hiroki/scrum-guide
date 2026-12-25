@@ -5,6 +5,7 @@ import TermsSection from './components/TermsSection'
 import RolesSection from './components/RolesSection'
 import ProcessSection from './components/ProcessSection'
 import PracticalSection from './components/PracticalSection'
+import ChecklistSection from './components/ChecklistSection'
 import CautionsSection from './components/CautionsSection'
 import ExamplesSection from './components/ExamplesSection'
 import CompaniesSection from './components/CompaniesSection'
@@ -17,6 +18,7 @@ import {
   cautions,
   examples,
   companies,
+  checklists,
 } from './data/scrumData'
 
 function App() {
@@ -36,6 +38,7 @@ function App() {
         <RolesSection roles={roles} />
         <ProcessSection sprintProcess={sprintProcess} />
         <PracticalSection practicalTips={practicalTips} />
+        <ChecklistSection checklists={checklists} />
         <CautionsSection cautions={cautions} />
         <ExamplesSection examples={examples} />
         <CompaniesSection companies={companies} />

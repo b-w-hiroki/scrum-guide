@@ -1,6 +1,7 @@
 import Badge from './ui/Badge'
 import SectionHeader from './ui/SectionHeader'
 import { useInView } from '../hooks/useInView'
+import scrumProcessSvg from '../assets/scrum-process.svg'
 
 const PARTICIPANT_COLOR = {
   PO: 'purple',
@@ -23,6 +24,17 @@ export default function ProcessSection({ sprintProcess }) {
     >
       <SectionHeader label="process" title="スクラムの流れ" />
       <p className="mb-6 text-sm text-ink-700">すべてスプリントの中で行います。「開発・実装」は別の公式イベントではありません。時間は2020年版の上限を示し、固定の所要時間ではありません。</p>
+      <figure className="mb-10 rounded-2xl border border-surface-200 bg-white p-3">
+        <img
+          src={scrumProcessSvg}
+          alt="スプリントの流れ図。プロダクトバックログからスプリントプランニング、スプリント実施（毎日のデイリースクラム）、スプリントレビュー、レトロスペクティブへ進み、インクリメントを出す循環"
+          className="h-auto w-full"
+          loading="lazy"
+        />
+        <figcaption className="px-1 pb-1 pt-2 text-xs leading-relaxed text-ink-500">
+          バックログからインクリメントまでの循環を1枚で。スマホでは図を拡大して読めます。
+        </figcaption>
+      </figure>
       <div className="space-y-6">
         {sprintProcess.map((step, idx) => (
           <div key={step.step} className="relative ml-6 pl-10">
